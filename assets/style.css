@@ -159,7 +159,9 @@ kbd{font-family:inherit;font-size:12.5px;font-weight:600;background:var(--app);b
   .burger{display:grid;z-index:41;position:relative}
   .main{padding:16px}
   .me{display:none}
-  .search{max-width:none}
+  .search{max-width:none;flex:1 1 auto}
+  .top .sp{display:none}
+  .top{gap:10px}
   .grid{grid-template-columns:1fr 1fr}
   .hero .acts{position:relative;right:auto;bottom:auto;padding:0 26px 24px}
   .hero{flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:360px}
