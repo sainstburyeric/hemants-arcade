@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hemant's Arcade</title>
+<meta name="description" content="Free browser games by Hemant: Ember Run, Relic Rise and Five Diamonds. No sign-up, just play.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home" data-base="">
+<div class="app">
+  <div class="main">
+    <header class="top"></header>
+
+    <section>
+      <div class="hero" id="hero">
+        <img class="bg" id="heroImg" alt="">
+        <div class="chips" id="heroTags"></div>
+        <div class="txt">
+          <h1 id="heroTitle"></h1>
+          <p id="heroText"></p>
+        </div>
+        <div class="acts">
+          <a class="btn ghost" id="heroInfo">Info</a>
+          <a class="btn go" id="heroPlay">▶ Start game</a>
+        </div>
+      </div>
+
+      <div class="sh" id="games">
+        <h2 id="gridTitle">All games</h2>
+        <div class="arrows">
+          <button class="round" id="prev" aria-label="Previous featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="round" id="next" aria-label="Next featured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="none" id="none">No games match that search.</p>
+
+      <div class="sec" id="about" style="margin-top:30px">
+        <h2><span class="n">👋</span>About the arcade</h2>
+        <p>Hi, I'm Hemant. These are games I've made for fun. They all run in your browser on phone or laptop. No downloads, no accounts, no ads.</p>
+        <p>If you enjoy them, a coffee keeps the arcade going and helps me build the next one. Thanks for playing!</p>
+      </div>
+    </section>
+
+    <aside class="rail"></aside>
+  </div>
+</div>
+
+<script src="assets/games.js"></script>
+<script src="assets/shell.js"></script>
+<script>
+(function(){
+  const G = ARCADE.games;
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('mode');
+  const q = document.getElementById('q');
+  if (params.get('q')) q.value = params.get('q');
+
+  // Cards
+  const grid = document.getElementById('grid');
+  grid.innerHTML = G.map(g => `
+    <div class="card" data-slug="${g.slug}" data-mode="${g.mode}" data-search="${(g.title+' '+g.tags.join(' ')+' '+g.mode).toLowerCase()}">
+      <a class="art" href="games/${g.slug}.html" style="--pos:${g.coverPos||'center'}">
+        <img src="${g.cover}" alt="${g.title}" loading="lazy">
+        <span class="badge">${g.mode === 'Multiplayer' ? '👥' : '👤'} ${g.mode}</span>
+        <div class="name"><h3>${g.title}</h3><p>${g.tagline}</p></div>
+      </a>
+      <div class="row">
+        <a class="btn info" href="games/${g.slug}.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Info</a>
+        <a class="btn go" href="${g.play}" data-play="${g.slug}">▶ Start</a>
+      </div>
+    </div>`).join('');
+
+  function filter(){
+    const s = q.value.trim().toLowerCase();
+    let shown = 0;
+    grid.querySelectorAll('.card').forEach(c => {
+      const okMode = !mode || (mode === 'multi' ? c.dataset.mode === 'Multiplayer' : c.dataset.mode === 'Single player');
+      const ok = okMode && (!s || c.dataset.search.includes(s));
+      c.style.display = ok ? '' : 'none'; if (ok) shown++;
+    });
+    document.getElementById('none').style.display = shown ? 'none' : 'block';
+  }
+  q.addEventListener('input', filter);
+  if (mode) document.getElementById('gridTitle').textContent = mode === 'multi' ? 'Multiplayer games' : 'Single player games';
+  filter();
+
+  // Featured hero
+  let i = 0, timer;
+  function show(n){
+    i = (n + G.length) % G.length; const g = G[i];
+    const img = document.getElementById('heroImg');
+    img.style.opacity = 0;
+    setTimeout(() => { img.src = g.shots[g.shots.length - 1]; img.style.opacity = 1; }, 180);
+    document.getElementById('heroTags').innerHTML = [g.mode, ...g.tags].map(t => `<span class="chip">${t}</span>`).join('');
+    document.getElementById('heroTitle').textContent = g.title;
+    document.getElementById('heroText').textContent = g.about[0];
+    document.getElementById('heroInfo').href = `games/${g.slug}.html`;
+    const p = document.getElementById('heroPlay'); p.href = g.play; p.dataset.play = g.slug;
+  }
+  function auto(){ clearInterval(timer); timer = setInterval(() => show(i + 1), 7000); }
+  document.getElementById('prev').onclick = () => { show(i - 1); auto(); };
+  document.getElementById('next').onclick = () => { show(i + 1); auto(); };
+  show(0); auto();
+})();
+</script>
+</body>
+</html>
