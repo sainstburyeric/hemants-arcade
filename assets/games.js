@@ -42,6 +42,7 @@ window.ARCADE = {
       tags: ["Climber", "Adventure", "3 zones", "Collect"],
       play: "https://sainstburyeric.github.io/relic-rise/",
       cover: "shots/relic-2.jpg",
+      portrait: true,
       coverPos: "center 40%",
       accent: "#f0b84a",
       about: [
@@ -73,8 +74,11 @@ window.ARCADE = {
       players: "2 to 8 players",
       tags: ["Cards", "Teen Patti", "Friends", "Online"],
       play: "https://sainstburyeric.github.io/five-diamonds/",
-      cover: "shots/fd-1.jpg",
-      coverPos: "28% 0%",
+      cover: "shots/fd-deal.jpg",
+      hero: "shots/fd-players.jpg",
+      heroPos: "center 12%",
+      coverPos: "center 8%",
+      portrait: true,
       accent: "#2fbf86",
       about: [
         "A Teen Patti card game for 2 to 8 friends, played online from any phone or laptop.",
@@ -96,7 +100,7 @@ window.ARCADE = {
         "Hands, best first: Trio, Pure sequence, Sequence, Colour, Pair, High card. Suits break ties: ♠ › ♥ › ♦ › ♣.",
         "Alternate mode: the weakest hand wins rounds 2 and 4."
       ],
-      shots: ["shots/fd-1.jpg", "shots/fd-2.jpg"]
+      shots: ["shots/fd-players.jpg", "shots/fd-deal.jpg", "shots/fd-showdown.jpg", "shots/fd-sideshow.jpg", "shots/fd-six-cards.jpg"]
     }
   ]
 };

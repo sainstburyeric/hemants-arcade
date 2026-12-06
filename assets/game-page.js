@@ -10,7 +10,7 @@
   el.innerHTML = `
     <a class="back" href="${b}index.html">← Back to the arcade</a>
     <div class="hero ghero">
-      <img class="bg" src="${b}${g.shots[g.shots.length - 1]}" alt="">
+      <img class="bg" src="${b}${g.hero || g.shots[g.shots.length - 1]}" style="object-position:${g.heroPos || "center"}" alt="">
       <div class="chips">${[g.mode, ...g.tags].map(t => `<span class="chip">${t}</span>`).join("")}</div>
       <div class="txt"><h1>${g.title}</h1><p>${g.tagline}</p></div>
       <div class="acts"><a class="btn go" href="${g.play}" data-play="${g.slug}">▶ Start game</a></div>
@@ -34,7 +34,7 @@
     </div>
 
     <div class="sec"><h2><span class="n">🖼️</span>Screenshots</h2>
-      <div class="shots">${g.shots.map(s => `<button data-src="${b}${s}"><img src="${b}${s}" alt="${g.title} screenshot" loading="lazy"></button>`).join("")}</div>
+      <div class="shots${g.portrait ? " tall" : ""}">${g.shots.map(s => `<button data-src="${b}${s}"><img src="${b}${s}" alt="${g.title} screenshot" loading="lazy"></button>`).join("")}</div>
     </div>
 
     <div class="startbar">

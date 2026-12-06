@@ -93,7 +93,7 @@
     i = (n + G.length) % G.length; const g = G[i];
     const img = document.getElementById('heroImg');
     img.style.opacity = 0;
-    setTimeout(() => { img.src = g.shots[g.shots.length - 1]; img.style.opacity = 1; }, 180);
+    setTimeout(() => { img.src = g.hero || g.shots[g.shots.length - 1]; img.style.objectPosition = g.heroPos || 'center'; img.style.opacity = 1; }, 180);
     document.getElementById('heroTags').innerHTML = [g.mode, ...g.tags].map(t => `<span class="chip">${t}</span>`).join('');
     document.getElementById('heroTitle').textContent = g.title;
     document.getElementById('heroText').textContent = g.about[0];
